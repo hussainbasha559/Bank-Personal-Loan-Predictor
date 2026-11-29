@@ -14,8 +14,8 @@ def loan_agent(data):
     raw = predict(data)
     print("Number of values returned:", len(raw))
     print("Values:", raw)
-    prediction, shap_values, data_array = raw  # unpack after checking
-    proba = model.predict_proba(data_array)[0]
+    prediction, shap_values, data_array, scaled = raw
+    proba = model.predict_proba(scaled)[0]
     confidence = round(float(max(proba)) * 100, 1)
 
     insights = []
